@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital platform and operations | Mambo Two</title>
+  <meta name="description" content="The systems Mambo Two builds and runs: order portal, stock and channel sync API, top-up and voucher reconciliation, and customer and warranty desk.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digital platform and operations | Mambo Two">
+  <meta property="og:description" content="The systems Mambo Two builds and runs: order portal, stock and channel sync API, top-up and voucher reconciliation, and customer and warranty desk.">
+  <meta name="theme-color" content="#ff5a1f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700;800&amp;family=Doto:wght@900&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ElectronicsStore","name":"Mambo Two","legalName":"MAMBO TWO ENTERPRISE","identifier":"202303265595 (CT0128331-M)","foundingDate":"2023-10-20","address":{"@type":"PostalAddress","streetAddress":"No. 246 Jalan Semabok","addressLocality":"Melaka","postalCode":"75050","addressCountry":"MY"}}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i></span>Mambo Two</a>
+      <nav aria-label="Main"><a href="index.html#gear">Gear</a><a href="platform.html" aria-current="page">Platform</a><a href="index.html#warranty">Warranty</a><a href="index.html#company">Company</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="phead">
+      <div class="wrap">
+        <h1>Digital platform and operations</h1>
+        <p>Selling electronics means moving boxes, codes and promises. We built four systems to keep track of all three.</p>
+        <nav class="jump" aria-label="On this page"><a href="#portal">Order portal</a><a href="#sync">Sync API</a><a href="#topup">Top-up reconciliation</a><a href="#warranty">Warranty desk</a></nav>
+      </div>
+    </section>
+
+    <section class="wrap system" id="portal">
+      <div>
+        <h2>Online order portal</h2>
+        <p>Customers browse, pay and track in one place. Staff work from the same order, so there is no second list to keep up to date.</p>
+        <ul class="points">
+          <li>Stock is held as soon as an order is paid</li>
+          <li>Serial numbers are recorded at packing</li>
+          <li>Customers see each status change as it happens</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="panel">
+          <div class="panel-top"><b>Order 10482</b><span>Online portal</span></div>
+          <ol class="track"><li class="done">Paid</li><li class="done">Packed</li><li class="now" aria-current="step">Shipped</li><li>Delivered</li></ol>
+          <table>
+            <thead><tr><th>Item</th><th class="n">Qty</th><th class="n">RM</th></tr></thead>
+            <tbody><tr><th scope="row">20,000 mAh power bank</th><td class="n">1</td><td class="n">129.00</td></tr><tr><th scope="row">USB-C cable, 1 m</th><td class="n">2</td><td class="n">38.00</td></tr></tbody>
+            <tfoot><tr><th scope="row" colspan="2">Total</th><td class="n">167.00</td></tr></tfoot>
+          </table>
+        </div>
+        <figcaption>Example order.</figcaption>
+      </figure>
+    </section>
+
+    <section class="dark" id="sync">
+      <div class="wrap system">
+        <div>
+          <h2>Stock and channel sync API</h2>
+          <p>The counter, the portal and marketplaces all read from one stock record. Each sends its sales to the API, and the API tells the others.</p>
+          <ul class="points">
+            <li>A repeated message with the same reference is counted once</li>
+            <li>If a channel is offline, its update waits and is sent again</li>
+            <li>A mismatch that will not clear is raised to a person</li>
+          </ul>
+          <table class="api">
+            <caption>Main endpoints</caption>
+            <tbody>
+              <tr><th scope="row"><code>GET /v1/stock/{sku}</code></th><td>Read what is available</td></tr>
+              <tr><th scope="row"><code>POST /v1/stock-movements</code></th><td>Record a sale, return or delivery</td></tr>
+              <tr><th scope="row"><code>POST /v1/orders</code></th><td>Send in an order from a channel</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <div class="code" tabindex="0" role="group" aria-label="Example API request and response"><pre><b>POST /v1/stock-movements</b>
+{
+  "sku": "PB-20K-WH",
+  "change": -1,
+  "source": "counter",
+  "reference": "S-10482-1"
+}
+
+<b>200 OK</b>
+{
+  "sku": "PB-20K-WH",
+  "available": 11,
+  "updated": ["portal", "marketplace"]
+}</pre></div>
+          <figcaption>Example request and response.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap system stack" id="topup">
+      <div class="head">
+        <h2>Top-up and voucher reconciliation</h2>
+        <p>A digital sale has nothing to count on a shelf. For each one we compare three records: what we sold, what the provider delivered and what was paid.</p>
+      </div>
+      <figure>
+        <div class="panel scroll" tabindex="0" role="group" aria-label="Example reconciliation"><table>
+          <thead><tr><th>Reference</th><th>Product</th><th class="n">Sold (RM)</th><th class="n">Provider (RM)</th><th class="n">Paid (RM)</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">TU-5521</th><td>Mobile top-up</td><td class="n">30.00</td><td class="n">30.00</td><td class="n">30.00</td><td><span class="ok">Matched</span></td></tr>
+            <tr><th scope="row">TU-5522</th><td>Game voucher</td><td class="n">50.00</td><td class="n">50.00</td><td class="n">50.00</td><td><span class="ok">Matched</span></td></tr>
+            <tr><th scope="row">TU-5523</th><td>Mobile top-up</td><td class="n">10.00</td><td class="n">0.00</td><td class="n">10.00</td><td><span class="bad">Not delivered, resend or refund</span></td></tr>
+            <tr><th scope="row">TU-5524</th><td>Game voucher</td><td class="n">100.00</td><td class="n">100.00</td><td class="n">0.00</td><td><span class="bad">Payment missing, hold code</span></td></tr>
+          </tbody>
+        </table></div>
+        <figcaption>Example of a daily check. Two of four sales need a person.</figcaption>
+      </figure>
+      <dl class="rules">
+        <div><dt>One code, one sale</dt><dd>A voucher code is marked as used when it is issued and cannot be issued again.</dd></div>
+        <div><dt>Payment first</dt><dd>The customer sees the code only after the payment clears.</dd></div>
+        <div><dt>Hidden from staff screens</dt><dd>Staff see the last four characters, enough to help without exposing the code.</dd></div>
+      </dl>
+    </section>
+
+    <section class="soft" id="warranty">
+      <div class="wrap system">
+        <div>
+          <h2>Customer and warranty desk</h2>
+          <p>Warranty questions usually start with a missing receipt. Because serial numbers are recorded at packing, we can start from the product instead.</p>
+          <ul class="points">
+            <li>Search by serial, order or phone number</li>
+            <li>Cover dates are worked out from the sale</li>
+            <li>Repeat faults in one model are easy to spot</li>
+          </ul>
+        </div>
+        <figure>
+          <div class="panel">
+            <div class="panel-top"><b>MT-PB20-00731</b><span>In warranty</span></div>
+            <dl class="record">
+              <div><dt>Product</dt><dd>20,000 mAh power bank</dd></div>
+              <div><dt>Bought</dt><dd>14 Nov 2026, order 10391</dd></div>
+              <div><dt>Covered until</dt><dd>13 Nov 2027</dd></div>
+              <div><dt>Claim</dt><dd>Does not hold charge</dd></div>
+              <div><dt>Status</dt><dd>Tested, replacement being packed</dd></div>
+            </dl>
+          </div>
+          <figcaption>Example warranty record.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="head"><h2>One sale, followed through</h2><p>What happens when the counter sells a power bank.</p></div>
+      <ol class="chain">
+        <li><b>Portal</b><span>An order record is created for the counter sale.</span></li>
+        <li><b>Sync API</b><span>Stock drops by one on every channel.</span></li>
+        <li><b>Reconciliation</b><span>The payment joins the day's check.</span></li>
+        <li><b>Warranty desk</b><span>The serial number is registered and cover begins.</span></li>
+      </ol>
+    </section>
+
+    <section class="dark">
+      <div class="wrap section">
+        <h2>How we run it</h2>
+        <dl class="rules">
+          <div><dt>Access by role</dt><dd>Counter, packing and support staff each open only what their work needs.</dd></div>
+          <div><dt>A trail for every change</dt><dd>Stock edits, refunds and reissued codes record who made them and why.</dd></div>
+          <div><dt>A check at the end of each day</dt><dd>Stock, payments and top-ups are compared before the next day starts.</dd></div>
+        </dl>
+        <p class="actions"><a class="button orange" href="index.html#company">Company details</a><a class="button orange" data-mail hidden></a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Mambo Two Enterprise, 202303265595 (CT0128331-M)</p>
+      <p>No. 246 Jalan Semabok, 75050 Melaka, Malaysia</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

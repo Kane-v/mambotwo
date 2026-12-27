@@ -2,301 +2,124 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mambo Two Enterprise — Smart Mobile Peripherals &amp; Retail Technology</title>
-  <meta name="description" content="Mambo Two Enterprise (SSM 202303265595 / CT0128331-M) — Consumer electronics, smart mobile peripherals, wireless audio, power hardware, and proprietary digital retail infrastructure in Melaka, Malaysia.">
-  <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #121a30;
-      --surface-alt: #182341;
-      --text: #eef2ff;
-      --muted: #9fb0d6;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --border: rgba(148, 163, 184, 0.18);
-      --ok: #34d399;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(circle at 15% 10%, #162447 0%, var(--bg) 52%);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 16, 32, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 70px; gap: 16px;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--text);
-    }
-    .brand-mark {
-      width: 32px; height: 32px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.9rem; color: #06101f;
-    }
-    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .hero { padding: 84px 0 64px; }
-    .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.25rem); line-height: 1.15;
-      letter-spacing: -0.02em; max-width: 820px; margin-bottom: 18px;
-    }
-    .lead {
-      font-size: 1.08rem; color: var(--muted); max-width: 720px; margin-bottom: 28px;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block; padding: 12px 22px; border-radius: 10px;
-      font-weight: 600; font-size: 0.95rem; transition: opacity 0.15s;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101f;
-    }
-    .btn-ghost {
-      border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.03);
-    }
-    .btn:hover { opacity: 0.92; text-decoration: none; }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px; margin-top: 48px;
-    }
-    .stat {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px;
-    }
-    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--text); }
-    .stat-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-    section { padding: 64px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.7rem; margin-bottom: 10px; letter-spacing: -0.01em; }
-    .section-intro { color: var(--muted); max-width: 720px; margin-bottom: 30px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px;
-    }
-    .card h3 { font-size: 1.06rem; margin-bottom: 8px; color: var(--text); }
-    .card p { font-size: 0.92rem; color: var(--muted); }
-    .tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 600;
-      color: var(--ok); background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      border-radius: 6px; padding: 2px 8px; margin-bottom: 10px;
-    }
-    .two-col {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px; align-items: start;
-    }
-    .list { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
-    .list li {
-      padding-left: 18px; position: relative; color: var(--muted); font-size: 0.94rem;
-    }
-    .list li::before {
-      content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700;
-    }
-    .contact-box {
-      background: linear-gradient(180deg, var(--surface-alt), var(--surface));
-      border: 1px solid var(--border); border-radius: 16px; padding: 26px;
-    }
-    .kv { display: grid; gap: 10px; font-size: 0.93rem; }
-    .kv div strong { color: var(--text); display: inline-block; min-width: 145px; }
-    .kv div span { color: var(--muted); }
-    footer {
-      border-top: 1px solid var(--border); padding: 34px 0 46px;
-      color: var(--muted); font-size: 0.86rem;
-    }
-    .footer-inner {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      gap: 16px; align-items: center;
-    }
-    .footer-links { display: flex; gap: 18px; }
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .hero { padding: 56px 0 44px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mambo Two | Mobile gear and the platform that sells it</title>
+  <meta name="description" content="Consumer electronics and smart mobile accessories from Melaka, sold and supported on Mambo Two's own digital platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mambo Two | Mobile gear and the platform that sells it">
+  <meta property="og:description" content="Consumer electronics and smart mobile accessories from Melaka, sold and supported on Mambo Two's own digital platform.">
+  <meta name="theme-color" content="#ff5a1f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700;800&amp;family=Doto:wght@900&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ElectronicsStore","name":"Mambo Two","legalName":"MAMBO TWO ENTERPRISE","identifier":"202303265595 (CT0128331-M)","foundingDate":"2023-10-20","address":{"@type":"PostalAddress","streetAddress":"No. 246 Jalan Semabok","addressLocality":"Melaka","postalCode":"75050","addressCountry":"MY"}}
+  </script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <span class="brand-mark">M2</span>
-        <span>MAMBO TWO ENTERPRISE</span>
-      </div>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#hardware">Hardware</a>
-        <a href="#platform">Digital Platform</a>
-        <a href="#security">Security</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i></span>Mambo Two</a>
+      <nav aria-label="Main"><a href="index.html#gear">Gear</a><a href="platform.html">Platform</a><a href="index.html#warranty">Warranty</a><a href="index.html#company">Company</a></nav>
     </div>
   </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Mobile gear, and the platform that sells it</h1>
+          <p>Mambo Two is a Melaka retailer of consumer electronics and smart mobile accessories. Our own platform keeps every channel, top-up and warranty in step.</p>
+          <p class="actions"><a class="button" href="platform.html">Explore the platform</a><a class="link" href="#gear">See the gear</a></p>
+        </div>
 
-  <main>
-    <section class="hero" style="border-top: none;">
-      <div class="container">
-        <span class="badge">Melaka, Malaysia · Est. 2023 · SSM 202303265595 (CT0128331-M)</span>
-        <h1>Smart Mobile Peripherals &amp; Digital Retail Technology</h1>
-        <p class="lead">
-          Mambo Two Enterprise supplies modern mobile hardware accessories, wireless audio devices, high-speed storage peripherals, and power solutions across Malaysia—backed by our own internal digital inventory, order-fulfillment, and retail operations platform.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#hardware">Explore Hardware Lines</a>
-          <a class="btn btn-ghost" href="#security">Security &amp; Governance</a>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-val">2023</div>
-            <div class="stat-lbl">Established in Melaka, Malaysia</div>
+        <figure class="rig" id="rig">
+          <div class="rig-top">
+            <div><b>20,000 mAh power bank</b><span>One stock record, three places to buy</span></div>
+            <button type="button" class="key small" id="restock">Restock</button>
           </div>
-          <div class="stat">
-            <div class="stat-val">4 Core Lines</div>
-            <div class="stat-lbl">Audio, Power, Storage &amp; Smart Mobile Peripherals</div>
+          <div class="units">
+            <div class="unit" data-channel="Counter">
+              <p>Counter</p>
+              <output class="screen" aria-label="Stock shown in counter">12</output>
+              <button type="button" class="key">Sell one</button>
+            </div>
+            <div class="unit" data-channel="Online portal">
+              <p>Online portal</p>
+              <output class="screen" aria-label="Stock shown in online portal">12</output>
+              <button type="button" class="key">Sell one</button>
+            </div>
+            <div class="unit" data-channel="Marketplace">
+              <p>Marketplace</p>
+              <output class="screen" aria-label="Stock shown in marketplace">12</output>
+              <button type="button" class="key">Sell one</button>
+            </div>
           </div>
-          <div class="stat">
-            <div class="stat-val">In-House Tech</div>
-            <div class="stat-lbl">Inventory, Order API &amp; Digital Reload Reconciliation</div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">Active SSM</div>
-            <div class="stat-lbl">202303265595 (CT0128331-M)</div>
-          </div>
-        </div>
+          <ol class="log" id="log" aria-live="polite" aria-label="Sync log"><li>Ready. Sell from any channel.</li></ol>
+          <figcaption>Working demo with sample stock.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="hardware">
-      <div class="container">
-        <h2>Hardware &amp; Connected Peripheral Lines</h2>
-        <p class="section-intro">
-          We curate, test, and distribute reliable consumer electronics and mobile connectivity accessories for everyday users, retail outlets, and regional distribution partners.
-        </p>
-        <div class="grid">
-          <div class="card">
-            <span class="tag">Wireless Audio</span>
-            <h3>Bluetooth Audio &amp; Wireless Microphones</h3>
-            <p>Compact Bluetooth speakers, low-latency wireless earphones, Bluetooth earpieces, and wireless microphones built for mobile creators, remote work, and portable media.</p>
-          </div>
-          <div class="card">
-            <span class="tag">Power &amp; Charging</span>
-            <h3>Fast-Charge Power &amp; Connectivity</h3>
-            <p>USB Type-C, iOS, and Android data/power cables, regulated wall and car adapters, high-capacity power banks, and replacement mobile batteries.</p>
-          </div>
-          <div class="card">
-            <span class="tag">Storage &amp; I/O</span>
-            <h3>USB, OTG &amp; Flash Storage Peripherals</h3>
-            <p>USB flash drives (pendrives), high-speed memory cards, mobile OTG adapters, and SIM card adapters for seamless cross-device data transfer.</p>
-          </div>
-          <div class="card">
-            <span class="tag">Mobile Ecosystem</span>
-            <h3>Mobile, Gaming &amp; SIM Retail Solutions</h3>
-            <p>Ergonomic mobile game handles, magnetic and folding stands, protective casings, screen protectors, lighting accessories, SIM starter packs, and prepaid reload solutions.</p>
-          </div>
-        </div>
+    <section class="wrap section" id="gear">
+      <div class="head"><h2>Gear for phones that never sit still</h2><p>Accessories we would carry ourselves: easy to understand, easy to pack and simple to replace if something goes wrong.</p></div>
+      <div class="gear">
+        <article class="g1"><img src="https://images.unsplash.com/photo-1572721546624-05bf65ad7679?w=1400&amp;q=80" alt="Orange braided charging cables with USB-A, USB-C and micro USB plugs" loading="lazy"><h3>Cables and charging</h3><p>Chargers and braided cables, matched to the plug and speed your device needs.</p></article>
+        <article class="g2"><img src="https://images.unsplash.com/photo-1760708825913-65a50b3dc39b?w=1000&amp;q=80" alt="White power bank with a three-way charging cable" loading="lazy"><h3>Power banks</h3><p>From pocket size to a full weekend away.</p></article>
+        <article><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&amp;q=80" alt="Black over-ear headphones" loading="lazy"><h3>Audio</h3><p>Headphones, earbuds and speakers.</p></article>
+        <article><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&amp;q=80" alt="Two light grey smartwatches" loading="lazy"><h3>Wearables</h3><p>Watches, bands and spare straps.</p></article>
+        <article><img src="https://images.unsplash.com/photo-1780802369931-d6eee63ea4c2?w=800&amp;q=80" alt="Folding metal tablet stand on a wooden desk" loading="lazy"><h3>Stands and mounts</h3><p>For the desk, the car and the bedside.</p></article>
       </div>
     </section>
 
-    <section id="platform">
-      <div class="container">
-        <h2>Proprietary Digital Retail &amp; Operations Platform</h2>
-        <p class="section-intro">
-          Beyond physical electronics distribution, Mambo Two Enterprise develops and maintains internal web services and automation tooling that power our daily retail and wholesale workflows.
-        </p>
-        <div class="two-col">
-          <div class="card">
-            <h3>Order, Inventory &amp; Channel Sync APIs</h3>
-            <p>Unified SKU tracking across retail counters and online storefronts, automated low-stock alerts, barcode intake, and supplier batch reconciliation.</p>
-            <ul class="list">
-              <li>Real-time stock allocation for accessories, storage, and power SKUs</li>
-              <li>Automated invoice generation and warranty serial-number lookup</li>
-              <li>Role-based admin dashboard for retail operations and wholesale orders</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Prepaid Reload &amp; Customer Service Portal</h3>
-            <p>Internal reconciliation tools for SIM starter pack activation records, prepaid reload coupon tracking, and post-sale replacement / warranty handling.</p>
-            <ul class="list">
-              <li>Audit-logged transaction reconciliation for reload coupons and starter packs</li>
-              <li>Customer warranty status verification and RMA ticket workflow</li>
-              <li>Encrypted backups and automated anomaly monitoring across web endpoints</li>
-            </ul>
-          </div>
-        </div>
+    <section class="dark">
+      <div class="wrap section">
+        <div class="head"><h2>Four systems, one record of every sale</h2><p>We build and run our own retail platform. Each system does one job and shares the result with the other three.</p></div>
+        <ul class="systems">
+          <li><a href="platform.html#portal"><b>Online order portal</b><span>Customers order, pay and follow a parcel without having to message us.</span></a></li>
+          <li><a href="platform.html#sync"><b>Stock and channel sync API</b><span>A sale in one place updates the quantity everywhere else.</span></a></li>
+          <li><a href="platform.html#topup"><b>Top-up and voucher reconciliation</b><span>Every digital sale is checked against the provider and the payment.</span></a></li>
+          <li><a href="platform.html#warranty"><b>Customer and warranty desk</b><span>One serial number brings up the purchase, the cover and any claim.</span></a></li>
+        </ul>
       </div>
     </section>
 
-    <section id="security">
-      <div class="container">
-        <h2>Security, Reliability &amp; Defensive Governance</h2>
-        <p class="section-intro">
-          Protecting customer order records, supplier data, and internal retail APIs is a core engineering priority across our web portals and connected operational tooling.
-        </p>
-        <div class="grid">
-          <div class="card">
-            <h3>Application &amp; API Security</h3>
-            <p>Strict TLS transport encryption, scoped API authentication, input validation, and routine code and dependency security reviews for all internally operated services.</p>
-          </div>
-          <div class="card">
-            <h3>Defensive Vulnerability Management</h3>
-            <p>Authorized internal security assessments, dependency patching, access-log auditing, and configuration hardening strictly scoped to Mambo Two Enterprise assets.</p>
-          </div>
-          <div class="card">
-            <h3>Security Contact</h3>
-            <p>To report a security issue affecting any <code>mambotwo.com</code> service or operational endpoint, please contact our technical operations team at <a href="mailto:kevin@mambotwo.com">kevin@mambotwo.com</a>.</p>
-          </div>
-        </div>
-      </div>
+    <section class="wrap section" id="warranty">
+      <div class="head"><h2>If something stops working</h2><p>Cover depends on the product and is stated when you buy. Here is how a claim runs.</p></div>
+      <ol class="claim">
+        <li><b>Find the serial number</b><span>It is on the box or the product. A receipt or order number also works.</span></li>
+        <li><b>Tell us what happened</b><span>Describe the fault and when it started. A short video helps.</span></li>
+        <li><b>We test it</b><span>The product is checked against its warranty record.</span></li>
+        <li><b>Repair, replace or explain</b><span>You are told the result and the reason, and the claim stays on record.</span></li>
+      </ol>
     </section>
 
-    <section id="contact">
-      <div class="container">
-        <h2>Company &amp; Contact Information</h2>
-        <p class="section-intro">
-          Registered in Malaysia under the Registration of Businesses Act 1956 (Suruhanjaya Syarikat Malaysia).
-        </p>
-        <div class="contact-box">
-          <div class="kv">
-            <div><strong>Legal Name:</strong> <span>MAMBO TWO ENTERPRISE</span></div>
-            <div><strong>SSM Registration:</strong> <span>202303265595 (CT0128331-M)</span></div>
-            <div><strong>Registered Address:</strong> <span>No. 246 Jalan Semabok, 75050 Melaka, Malaysia</span></div>
-            <div><strong>Technical &amp; Security:</strong> <span><a href="mailto:kevin@mambotwo.com">kevin@mambotwo.com</a></span></div>
-            <div><strong>Sales &amp; Operations:</strong> <span><a href="mailto:rachel@mambotwo.com">rachel@mambotwo.com</a></span></div>
-          </div>
+    <section class="company" id="company">
+      <div class="wrap company-grid">
+        <div>
+          <h2>Mambo Two Enterprise</h2>
+          <p>A retail business based on Jalan Semabok, Melaka, registered in 2023.</p>
+          <!-- Shown automatically once EMAIL is filled in at the top of js/main.js -->
+          <a class="button" data-mail hidden></a>
         </div>
+        <dl>
+          <div><dt>Registered name</dt><dd>MAMBO TWO ENTERPRISE</dd></div>
+          <div><dt>SSM registration no.</dt><dd>202303265595 (CT0128331-M)</dd></div>
+          <div><dt>Business type</dt><dd>Sole proprietorship</dd></div>
+          <div><dt>Registered</dt><dd>20 October 2023</dd></div>
+          <div><dt>Address</dt><dd>No. 246 Jalan Semabok, 75050 Melaka, Malaysia<br><a href="https://www.google.com/maps/search/?api=1&amp;query=246+Jalan+Semabok+75050+Melaka" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></dd></div>
+        </dl>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2023&ndash;2026 MAMBO TWO ENTERPRISE (SSM 202303265595 / CT0128331-M). All rights reserved.</div>
-      <div class="footer-links">
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Service</a>
-      </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Mambo Two Enterprise, 202303265595 (CT0128331-M)</p>
+      <p>No. 246 Jalan Semabok, 75050 Melaka, Malaysia</p>
     </div>
   </footer>
+  <script src="js/main.js"></script>
 </body>
 </html>
